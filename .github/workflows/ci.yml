@@ -19,8 +19,8 @@ jobs:
     name: Lint & dependency checks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: actions/checkout@v7.0.1 # v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.0 # v10.4.0
         with:
           version: "0.13.5"
           enable-cache: true
@@ -43,8 +43,8 @@ jobs:
     name: Tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: actions/checkout@v7.0.1 # v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.0 # v10.4.0
         with:
           version: "0.13.5"
           enable-cache: true
@@ -55,7 +55,7 @@ jobs:
       # The crash DB is a release asset pinned by data/road_risk.lock.json (known issue #8).
       # Cached by the lock file's hash: a new data version invalidates the cache by itself.
       - name: Cache the crash database
-        uses: actions/cache@v6.1.0
+        uses: actions/cache@v6.1.0 # v6.1.0
         with:
           path: data/processed/road_risk.duckdb
           key: crash-db-${{ hashFiles('data/road_risk.lock.json') }}
