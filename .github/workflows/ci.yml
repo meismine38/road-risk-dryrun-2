@@ -66,6 +66,22 @@ jobs:
       - name: Run tests
         run: uv run --frozen pytest
 
+  deploy:
+    name: Deploy to Render
+    needs: [lint, test]
+    if: always()
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Trigger Render deploys
+        env:
+          DASHBOARD_HOOK: ${{ secrets.RENDER_DASHBOARD_DEPLOY_HOOK }}
+          API_HOOK: ${{ secrets.RENDER_API_DEPLOY_HOOK }}
+        run: |
+          echo "started=$(date +%s)" >> "$GITHUB_OUTPUT"
+          curl -fsS -X POST "$DASHBOARD_HOOK"
+          curl -fsS -X POST "$API_HOOK"
+
   smoke-check:
     name: Smoke check production
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
