@@ -1,7 +1,7 @@
 services:
   # 1. Interactive Streamlit + Folium Map Dashboard
   - type: web
-    name: finland-road-risk-dashboard
+    name: dryrun2-road-risk-dashboard
     runtime: python
     plan: free
     # The DB is not in git: fetch the release asset pinned by data/road_risk.lock.json
@@ -13,7 +13,7 @@ services:
 
   # 2. FastAPI REST Service
   - type: web
-    name: finland-road-risk-api
+    name: dryrun2-road-risk-api
     runtime: python
     plan: free
     # The DB is not in git: fetch the release asset pinned by data/road_risk.lock.json
